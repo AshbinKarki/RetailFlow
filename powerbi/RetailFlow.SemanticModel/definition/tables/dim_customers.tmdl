@@ -1,0 +1,66 @@
+table dim_customers
+	lineageTag: 722b3036-1b61-48cf-84ab-4d6e24a6cd97
+
+	column customer_id
+		dataType: string
+		lineageTag: 45fbe209-208c-4220-a131-20e31219a6d1
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column latest_observed_country
+		dataType: string
+		lineageTag: 82a5acdf-f8f2-4265-b656-728a1a143589
+		summarizeBy: none
+		sourceColumn: latest_observed_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_observed_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 93671a70-9a87-4f3d-8ce0-b937b9f9ba50
+		summarizeBy: none
+		sourceColumn: first_observed_date
+
+		variation Variation
+			isDefault
+			relationship: 3e70dd49-0678-4d75-a389-4ae78cd80f6a
+			defaultHierarchy: LocalDateTable_e1887d1a-7336-4b96-bd24-6c734f1b8e7f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_observed_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9ac6c6a2-9126-48ca-a30c-8699162fe03e
+		summarizeBy: none
+		sourceColumn: last_observed_date
+
+		variation Variation
+			isDefault
+			relationship: 65f8e42b-bc57-4be6-9768-62effc764a9c
+			defaultHierarchy: LocalDateTable_562df833-82c0-4f07-b31d-bb4ddc73e3a1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_customers = m
+		mode: import
+		source =
+				let
+				    Source = AmazonAthena.Databases("RetailFlowAthena", null, []),
+				    AwsDataCatalog_Database = Source{[Name="AwsDataCatalog",Kind="Database"]}[Data],
+				    retailflow_gold_Schema = AwsDataCatalog_Database{[Name="retailflow_gold",Kind="Schema"]}[Data],
+				    dim_customers_Table = retailflow_gold_Schema{[Name="dim_customers",Kind="Table"]}[Data]
+				in
+				    dim_customers_Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

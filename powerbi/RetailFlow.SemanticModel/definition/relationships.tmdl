@@ -1,0 +1,47 @@
+relationship 453a4f94-5dff-42c7-af1c-13dd11f56c44
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_transactions.invoice_timestamp
+	toColumn: LocalDateTable_63f51d3a-4029-4b4b-af11-c2efd8b45986.Date
+
+relationship e613b1af-2e19-4bb4-b26c-3328718c0ebc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_products.first_observed_date
+	toColumn: LocalDateTable_afd75156-cd27-4f42-924f-61abd42e9e9d.Date
+
+relationship c034fe19-f18d-48c2-961a-a765f46c1b8f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_products.last_observed_date
+	toColumn: LocalDateTable_d4bfe5d9-f21b-4e28-afb5-017a1df2648f.Date
+
+relationship 3e70dd49-0678-4d75-a389-4ae78cd80f6a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customers.first_observed_date
+	toColumn: LocalDateTable_e1887d1a-7336-4b96-bd24-6c734f1b8e7f.Date
+
+relationship 65f8e42b-bc57-4be6-9768-62effc764a9c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customers.last_observed_date
+	toColumn: LocalDateTable_562df833-82c0-4f07-b31d-bb4ddc73e3a1.Date
+
+relationship 57ed1773-d0b2-4ca3-b149-790971d977e6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_customer_rfm.last_purchase_date
+	toColumn: LocalDateTable_82ded51d-d2d9-4546-a724-3275e8198bf6.Date
+
+relationship efdafeaa-b6f1-4804-b228-def1967ea5da
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_customer_rfm.as_of_date
+	toColumn: LocalDateTable_e470cea9-992d-48ce-8f31-1b243d760d0b.Date
+
+relationship AutoDetected_75bd9616-170a-4448-8830-8681e93f6c10
+	fromColumn: fct_transactions.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship 078c2e1d-c2e7-e475-3422-21cba97bfa80
+	fromColumn: fct_transactions.invoice_date
+	toColumn: dim_date.invoice_date
+
+relationship AutoDetected_24942f92-c7f7-4bce-bdd1-ca85c43998a0
+	fromColumn: fct_transactions.product_key
+	toColumn: dim_products.product_key
+

@@ -1,0 +1,316 @@
+table fct_transactions
+	lineageTag: b4327141-c47e-4799-81aa-481903399b5c
+
+	measure 'Gross Sales' = ```
+			
+			        SUM(fct_transactions[gross_sales_gbp])
+			```
+		formatString: "£"#,##0.00;-"£"#,##0.00
+		lineageTag: 5d4fde69-f225-4d17-bc72-2d96657f4b15
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Cancellation Credits' = ```
+			
+			        SUM(fct_transactions[cancellation_credit_gbp])
+			```
+		formatString: "£"#,##0.00;-"£"#,##0.00
+		lineageTag: 960a81ca-dde0-4ab4-85fb-4e8f7eca5376
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Net Sales' = ```
+			
+			        SUM(fct_transactions[net_sales_gbp])
+			```
+		formatString: "£"#,##0.00
+		lineageTag: 7a96a8c8-a302-4032-b44b-574a1fd62344
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Sales Orders' = ```
+			
+			        CALCULATE(
+			            DISTINCTCOUNT(fct_transactions[invoice_no]),
+			            KEEPFILTERS(
+			                fct_transactions[transaction_category] = "candidate_sales"
+			            )
+			        )
+			```
+		formatString: #,##0
+		lineageTag: efbc13d4-4746-497d-b4d5-ab800869c387
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Active Customers' = ```
+			
+			        CALCULATE(
+			            DISTINCTCOUNTNOBLANK(fct_transactions[customer_id]),
+			            KEEPFILTERS(
+			                fct_transactions[transaction_category] = "candidate_sales"
+			            )
+			        )
+			```
+		formatString: #,##0
+		lineageTag: ea00b458-319c-42af-9891-add18b269225
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Average Order Value' = ```
+			
+			        DIVIDE([Gross Sales], [Sales Orders])
+			```
+		formatString: "£"#,##0.00
+		lineageTag: c155381a-e990-4f16-a2b2-d15a6412d10e
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Cancellation Value Rate' = ```
+			
+			        DIVIDE(-[Cancellation Credits], [Gross Sales])
+			```
+		formatString: " 0.00%"
+		lineageTag: 7ac630ed-6a7b-4c72-be7e-4db5d7de0f45
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Transaction Lines' = ```
+			
+			        COUNTROWS(fct_transactions)
+			```
+		formatString: #,##0
+		lineageTag: 9d8c41ac-8f1f-4f0f-8f3f-41ab26544a11
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Material Cancellation Rate' = IF([Gross Sales] >= 1000, [Cancellation Value Rate])
+		formatString: 0.0%
+		displayFolder: RetailFlow Analytics
+		lineageTag: 9b683fff-4005-4604-8fe6-65ec155ccb27
+
+	measure 'Product Revenue Share' = DIVIDE([Net Sales], CALCULATE([Net Sales], ALLSELECTED(dim_products)))
+		formatString: 0.0%
+		displayFolder: RetailFlow Analytics
+		lineageTag: 68a12a45-ac65-4d9d-85f1-8a9385dfa1e3
+
+	measure 'Cancellation Magnitude' = ABS([Cancellation Credits])
+		formatString: "£"#,##0.00;-"£"#,##0.00
+		displayFolder: RetailFlow Analytics
+		lineageTag: e43b4729-aa7d-46ed-bb73-3eb7a79c10c7
+
+	measure 'Qualifying Quantity' = CALCULATE(SUM(fct_transactions[quantity]), KEEPFILTERS(fct_transactions[transaction_category] = "candidate_sales"))
+		formatString: #,##0
+		displayFolder: RetailFlow Analytics
+		lineageTag: 7b562193-4f8d-4d41-a620-7981b4de6aef
+
+	measure 'Products With Sales' = CALCULATE(DISTINCTCOUNT(fct_transactions[product_key]), KEEPFILTERS(fct_transactions[transaction_category] = "candidate_sales"))
+		formatString: #,##0
+		displayFolder: RetailFlow Analytics
+		lineageTag: 5d766a64-76e2-4d03-ae70-437be2d5f085
+
+	measure 'Stock Code Records' = DISTINCTCOUNT(dim_products[product_key])
+		formatString: #,##0
+		displayFolder: RetailFlow Analytics
+		lineageTag: 99645036-0c03-453e-a64b-5a4493e4f315
+
+	column transaction_line_id
+		dataType: string
+		lineageTag: fac65713-d499-40c4-962d-38bf0ae3a64f
+		summarizeBy: none
+		sourceColumn: transaction_line_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_row_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b13cd24-3507-43be-a8f4-4973c074ad55
+		summarizeBy: sum
+		sourceColumn: source_row_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_sha256
+		dataType: string
+		lineageTag: 1a149ffc-6909-48aa-8498-6ed7194fe15b
+		summarizeBy: none
+		sourceColumn: source_sha256
+
+		annotation SummarizationSetBy = Automatic
+
+	column invoice_no
+		dataType: string
+		lineageTag: 5bed7120-e5f1-430a-a36c-25df28810e0c
+		summarizeBy: none
+		sourceColumn: invoice_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_code
+		dataType: string
+		lineageTag: c6fdbff6-6ded-4063-b404-19b7b35a89a6
+		summarizeBy: none
+		sourceColumn: stock_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: b1d8a369-dcd5-46ea-8b99-b55b6b5d6cd4
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column invoice_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 80f2f692-80b2-451a-99a0-85142d1792f4
+		summarizeBy: none
+		sourceColumn: invoice_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column invoice_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5a02108f-20af-4e38-a6be-cda547e14641
+		summarizeBy: none
+		sourceColumn: invoice_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 453a4f94-5dff-42c7-af1c-13dd11f56c44
+			defaultHierarchy: LocalDateTable_63f51d3a-4029-4b4b-af11-c2efd8b45986.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 51a104ff-56c8-4a7b-8d2a-7d66a0b60ed9
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fa75255-375f-4ea0-9d25-c021c95fb35c
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price_gbp
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: c66e4c98-6de0-45ba-b25b-15f91e469243
+		summarizeBy: sum
+		sourceColumn: unit_price_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column line_value_gbp
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 16cf5609-0952-4186-b830-65dfc89873b0
+		summarizeBy: sum
+		sourceColumn: line_value_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column transaction_category
+		dataType: string
+		lineageTag: 92d8a129-5d8b-464d-91f5-37bfbefec65f
+		summarizeBy: none
+		sourceColumn: transaction_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_cancellation
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d3a9fde8-4565-432e-8685-0a9efdecc571
+		summarizeBy: none
+		sourceColumn: is_cancellation
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_customer_id
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 84a4c7ee-a8fb-469d-9ce6-df541083b814
+		summarizeBy: none
+		sourceColumn: has_customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_sales_gbp
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 4214a3b4-b64b-4d2b-903a-295e589b5483
+		summarizeBy: sum
+		sourceColumn: gross_sales_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column cancellation_credit_gbp
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 00aa7c8f-6e56-40ef-80da-c07883831c9e
+		summarizeBy: sum
+		sourceColumn: cancellation_credit_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column net_sales_gbp
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 41c6d3ac-f570-48d1-adae-414fb5cb077d
+		summarizeBy: sum
+		sourceColumn: net_sales_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column product_key
+		dataType: string
+		lineageTag: ab29f7bd-af11-4989-bf10-5dd578f67f0d
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_transactions = m
+		mode: import
+		source =
+				let
+				    Source = AmazonAthena.Databases("RetailFlowAthena", null, []),
+				    AwsDataCatalog_Database = Source{[Name="AwsDataCatalog",Kind="Database"]}[Data],
+				    retailflow_gold_Schema = AwsDataCatalog_Database{[Name="retailflow_gold",Kind="Schema"]}[Data],
+				    fct_transactions_Table = retailflow_gold_Schema{[Name="fct_transactions",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(fct_transactions_Table,{{"cancellation_credit_gbp", Currency.Type}, {"gross_sales_gbp", Currency.Type}, {"net_sales_gbp", Currency.Type}, {"unit_price_gbp", Currency.Type}, {"line_value_gbp", Currency.Type}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "product_key", each Binary.ToText(
+				    Text.ToBinary([stock_code], TextEncoding.Utf8),
+				    BinaryEncoding.Hex
+				)),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"product_key", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

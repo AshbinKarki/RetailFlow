@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fct_transactions","dim_products","dim_customers","dim_date","mart_customer_rfm"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table fct_transactions
+ref table DateTableTemplate_3a3b850c-0e70-4e01-85ba-6049796e3278
+ref table LocalDateTable_63f51d3a-4029-4b4b-af11-c2efd8b45986
+ref table dim_products
+ref table LocalDateTable_afd75156-cd27-4f42-924f-61abd42e9e9d
+ref table LocalDateTable_d4bfe5d9-f21b-4e28-afb5-017a1df2648f
+ref table dim_customers
+ref table LocalDateTable_e1887d1a-7336-4b96-bd24-6c734f1b8e7f
+ref table LocalDateTable_562df833-82c0-4f07-b31d-bb4ddc73e3a1
+ref table dim_date
+ref table mart_customer_rfm
+ref table LocalDateTable_82ded51d-d2d9-4546-a724-3275e8198bf6
+ref table LocalDateTable_e470cea9-992d-48ce-8f31-1b243d760d0b
+
+ref cultureInfo en-US
+

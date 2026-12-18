@@ -1,0 +1,28 @@
+EVALUATE
+ROW(
+    "Transaction Rows",
+        COUNTROWS(fct_transactions),
+
+    "Product Rows",
+        COUNTROWS(dim_products),
+
+    "Unique Product Keys",
+        DISTINCTCOUNT(dim_products[product_key]),
+
+    "Unmatched Product Keys",
+        COALESCE(
+            COUNTROWS(
+                EXCEPT(
+                    DISTINCT(fct_transactions[product_key]),
+                    DISTINCT(dim_products[product_key])
+                )
+            ),
+            0
+        ),
+
+    "Net Sales GBP",
+        FORMAT(
+            SUM(fct_transactions[net_sales_gbp]),
+            "0.0000"
+        )
+)

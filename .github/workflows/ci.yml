@@ -1,0 +1,65 @@
+
+name: RetailFlow CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  automated-tests:
+
+    name: Python and PySpark Tests
+
+    runs-on: ubuntu-24.04
+
+    timeout-minutes: 20
+
+    env:
+      PYTHONUTF8: "1"
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      SPARK_LOCAL_IP: "127.0.0.1"
+      AWS_EC2_METADATA_DISABLED: "true"
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Verify environment
+        run: |
+          python --version
+          java -version
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-ci.txt
+          python -m pip check
+
+      - name: Validate Python syntax
+        run: |
+          python -m compileall -q scripts ml tests orchestration/airflow/dags
+
+      - name: Execute automated tests
+        run: |
+          python -m pytest -v

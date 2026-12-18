@@ -1,0 +1,138 @@
+table dim_date
+	lineageTag: 4d69290d-9f43-4814-81ab-d733e410e53d
+	dataCategory: Time
+
+	column invoice_date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 1d51167b-503e-4c7e-816e-4f795f020c4f
+		summarizeBy: none
+		sourceColumn: invoice_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: ddc4d2aa-b5e3-4860-9d4e-f25ac0ef017e
+		summarizeBy: sum
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: d0813869-dd2e-4b16-954d-ca5c27963648
+		summarizeBy: sum
+		sourceColumn: calendar_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: a7ed8c6a-fa17-4ef2-a35d-3d3e8f1a3e97
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: d14553a5-622c-4b95-8350-bb9444e8ba49
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 48861448-96a1-4b7a-8050-d7fa46e971d4
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: bcd18d38-7695-4629-b97b-020f0d2b6898
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 08e55542-8b6b-4c48-b697-6041909880a4
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: 9823251c-1f06-416e-8250-fcb532b7e3e1
+		summarizeBy: none
+		sourceColumn: year_month
+		sortByColumn: month_start
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 87e850c0-b72f-4170-a266-78471ce077cf
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 18b5035c-0a89-47b2-8c03-2f2d93beb518
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_within_observation_window
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9e22d6c3-ee51-4d06-bf18-d832c222fa24
+		summarizeBy: none
+		sourceColumn: is_within_observation_window
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = AmazonAthena.Databases("RetailFlowAthena", null, []),
+				    AwsDataCatalog_Database = Source{[Name="AwsDataCatalog",Kind="Database"]}[Data],
+				    retailflow_gold_Schema = AwsDataCatalog_Database{[Name="retailflow_gold",Kind="Schema"]}[Data],
+				    dim_date_Table = retailflow_gold_Schema{[Name="dim_date",Kind="Table"]}[Data]
+				in
+				    dim_date_Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

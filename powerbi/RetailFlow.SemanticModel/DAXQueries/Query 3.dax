@@ -1,0 +1,47 @@
+DEFINE
+
+    MEASURE fct_transactions[Gross Sales] =
+        SUM(fct_transactions[gross_sales_gbp])
+
+    MEASURE fct_transactions[Cancellation Credits] =
+        SUM(fct_transactions[cancellation_credit_gbp])
+
+    MEASURE fct_transactions[Net Sales] =
+        SUM(fct_transactions[net_sales_gbp])
+
+    MEASURE fct_transactions[Sales Orders] =
+        CALCULATE(
+            DISTINCTCOUNT(fct_transactions[invoice_no]),
+            KEEPFILTERS(
+                fct_transactions[transaction_category] = "candidate_sales"
+            )
+        )
+
+    MEASURE fct_transactions[Active Customers] =
+        CALCULATE(
+            DISTINCTCOUNTNOBLANK(fct_transactions[customer_id]),
+            KEEPFILTERS(
+                fct_transactions[transaction_category] = "candidate_sales"
+            )
+        )
+
+    MEASURE fct_transactions[Average Order Value] =
+        DIVIDE([Gross Sales], [Sales Orders])
+
+    MEASURE fct_transactions[Cancellation Value Rate] =
+        DIVIDE(-[Cancellation Credits], [Gross Sales])
+
+    MEASURE fct_transactions[Transaction Lines] =
+        COUNTROWS(fct_transactions)
+
+EVALUATE
+ROW(
+    "Gross Sales", [Gross Sales],
+    "Cancellation Credits", [Cancellation Credits],
+    "Net Sales", [Net Sales],
+    "Sales Orders", [Sales Orders],
+    "Active Customers", [Active Customers],
+    "Average Order Value", [Average Order Value],
+    "Cancellation Value Rate", [Cancellation Value Rate],
+    "Transaction Lines", [Transaction Lines]
+)

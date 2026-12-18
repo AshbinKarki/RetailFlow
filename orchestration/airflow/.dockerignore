@@ -1,0 +1,7 @@
+# Exclude everything by default
+*
+
+# Allow required build files
+!Dockerfile
+!requirements-data.txt
+!requirements-dbt.txt

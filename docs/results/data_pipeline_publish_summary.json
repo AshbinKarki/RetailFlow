@@ -1,0 +1,15 @@
+{
+  "status": "SUCCESS",
+  "run_id": "manual__2026-12-18T03:12:49.119173+00:00",
+  "mode": "publish",
+  "workspace": "/opt/retailflow/workspace/runs/run-7roai0fo",
+  "silver_workspace": "/opt/retailflow/workspace/runs/run-7roai0fo/silver-113bugly",
+  "rows": 541909,
+  "bronze_batches": 305,
+  "silver_batches": 305,
+  "bronze_uploaded": 0,
+  "silver_uploaded": 0,
+  "gold_tests_passed": 40,
+  "gold_rebuilt": false,
+  "finished_at": "2026-12-18T03:19:51.461505+00:00"
+}

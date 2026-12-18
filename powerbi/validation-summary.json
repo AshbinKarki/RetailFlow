@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "Executive Overview",
+    "Customer Intelligence",
+    "Product Performance"
+  ],
+  "visuals": 43,
+  "boundReferencesChecked": 73,
+  "bounds": "passed",
+  "overlaps": "none",
+  "schemaVersionsPreserved": true,
+  "runtime": "pending Desktop validation"
+}

@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: silver
+    database: AwsDataCatalog
+    schema: retailflow_silver
+    description: Validated RetailFlow Silver data
+
+    tables:
+      - name: transactions
+        description: Cleaned retail transaction lines stored in partitioned Parquet files on Amazon S3.

@@ -1,0 +1,168 @@
+version: 2
+
+models:
+  - name: fct_transactions
+    description: Transaction-line fact table with classified sales and cancellation metrics.
+
+    columns:
+      - name: transaction_line_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: stock_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: stock_code
+
+      - name: invoice_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: invoice_date
+
+      - name: transaction_category
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - candidate_sales
+                  - cancellation_credit
+                  - negative_price
+                  - zero_price
+                  - review_other
+
+  - name: dim_customers
+    description: One row per identified customer.
+
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_products
+    description: One row per stock code with standardized descriptions.
+
+    columns:
+      - name: stock_code
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: Continuous calendar covering the historical dataset.
+
+    columns:
+      - name: invoice_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_daily_sales
+    description: Daily retail sales metrics within the observation window.
+
+    columns:
+      - name: invoice_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_customer_rfm
+    description: Recency, frequency and monetary customer segmentation.
+
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: r_score
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+      - name: f_score
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+      - name: m_score
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+      - name: customer_segment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Champions
+                  - Loyal Customers
+                  - At Risk
+                  - Recent Low Frequency
+                  - Dormant
+                  - Regular Customers
+
+  - name: mart_product_performance
+    description: Stock code sales, quantities and cancellation metrics.
+
+    columns:
+      - name: stock_code
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_customer_features
+    description: Point-in-time customer features and future repeat-purchase labels.
+
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+
+      - name: snapshot_date
+        data_tests:
+          - not_null
+
+      - name: dataset_split
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['train', 'validation', 'test']
+
+      - name: purchased_next_30d
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false

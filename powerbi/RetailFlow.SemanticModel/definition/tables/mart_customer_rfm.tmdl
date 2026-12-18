@@ -1,0 +1,194 @@
+table mart_customer_rfm
+	lineageTag: 543f8448-9b21-4bc7-accc-32fded9a07fc
+
+	measure 'Customer Bubble Value' = MAX(0, [Cohort Net Sales])
+		formatString: "£"#,##0.00;-"£"#,##0.00
+		displayFolder: RetailFlow Analytics
+		lineageTag: 01d9a6df-1039-44af-9f76-f94a3b94b526
+
+	measure 'Cohort Revenue Share' = DIVIDE([Cohort Net Sales], CALCULATE([Cohort Net Sales], ALLSELECTED(mart_customer_rfm[customer_segment])))
+		formatString: 0.0%
+		displayFolder: RetailFlow Analytics
+		lineageTag: 97dd60df-d3f7-41c7-8653-cdee56f690db
+
+	measure 'Average Recency Days' = AVERAGE(mart_customer_rfm[recency_days])
+		formatString: 0.0
+		displayFolder: RetailFlow Analytics
+		lineageTag: b32e234d-24c6-4a9a-b3a3-8e8a86a8946e
+
+	measure 'Average Frequency' = AVERAGE(mart_customer_rfm[frequency])
+		formatString: 0.0
+		displayFolder: RetailFlow Analytics
+		lineageTag: 2af759d7-a96a-4fb5-9bbd-51c1970c64e5
+
+	measure 'Cohort Net Sales' = SUM(mart_customer_rfm[monetary_gbp])
+		formatString: "£"#,##0.00;-"£"#,##0.00
+		displayFolder: RetailFlow Analytics
+		lineageTag: 8fd186a8-4b59-43cb-9a56-2c50a3dc7052
+
+	measure 'At Risk Customers' = CALCULATE([Analyzed Customers], KEEPFILTERS(mart_customer_rfm[customer_segment] = "At Risk"))
+		formatString: #,##0
+		displayFolder: RetailFlow Analytics
+		lineageTag: ebcd90eb-0804-439a-a546-8f69ebdbf030
+
+	measure 'Champion Customers' = CALCULATE([Analyzed Customers], KEEPFILTERS(mart_customer_rfm[customer_segment] = "Champions"))
+		formatString: #,##0
+		displayFolder: RetailFlow Analytics
+		lineageTag: ad8fffe9-4a5a-409a-8e66-850ff5f08cd5
+
+	measure 'Analyzed Customers' = DISTINCTCOUNT(mart_customer_rfm[customer_id])
+		formatString: #,##0
+		displayFolder: RetailFlow Analytics
+		lineageTag: 3b9607bf-1abb-4976-9600-6b32ca18c5dd
+
+	column customer_id
+		dataType: string
+		lineageTag: c9ff92e1-233a-4fd0-872c-55151014ab23
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 57cddc9e-2d0a-4b40-8f83-807e38fdfe99
+		summarizeBy: none
+		sourceColumn: last_purchase_date
+
+		variation Variation
+			isDefault
+			relationship: 57ed1773-d0b2-4ca3-b149-790971d977e6
+			defaultHierarchy: LocalDateTable_82ded51d-d2d9-4546-a724-3275e8198bf6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column frequency
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d63e306-1809-477f-a3f2-fb492ff02a96
+		summarizeBy: sum
+		sourceColumn: frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_sales_gbp
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: e835f944-6e90-4993-8905-428eb9cd783b
+		summarizeBy: sum
+		sourceColumn: gross_sales_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column cancellation_credit_gbp
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: d395880e-fba4-458d-9ace-75b2da58b345
+		summarizeBy: sum
+		sourceColumn: cancellation_credit_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column monetary_gbp
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 50cdd546-7da6-4e36-b802-78a401c6fe23
+		summarizeBy: sum
+		sourceColumn: monetary_gbp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column as_of_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6d578372-1f72-4d04-baf3-f4340b35f3ae
+		summarizeBy: none
+		sourceColumn: as_of_date
+
+		variation Variation
+			isDefault
+			relationship: efdafeaa-b6f1-4804-b228-def1967ea5da
+			defaultHierarchy: LocalDateTable_e470cea9-992d-48ce-8f31-1b243d760d0b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column recency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 07137479-43da-4319-8534-883eded56e73
+		summarizeBy: sum
+		sourceColumn: recency_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column r_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e89ccf0-afb6-4102-b998-8589a1177c49
+		summarizeBy: sum
+		sourceColumn: r_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column f_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 65c42361-3432-43ba-bda0-ccfd4372959d
+		summarizeBy: sum
+		sourceColumn: f_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column m_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 9073c5cf-a2f3-43a7-bb3d-c8ed534c4f81
+		summarizeBy: sum
+		sourceColumn: m_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_rfm_score
+		dataType: int64
+		formatString: 0
+		lineageTag: dcdf5a87-de5b-42ba-ae01-d3edab064038
+		summarizeBy: sum
+		sourceColumn: total_rfm_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_segment
+		dataType: string
+		lineageTag: 7346220e-b3a7-4bae-987c-bb1fc879c814
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_customer_rfm = m
+		mode: import
+		source =
+				let
+				    Source = AmazonAthena.Databases("RetailFlowAthena", null, []),
+				    AwsDataCatalog_Database = Source{[Name="AwsDataCatalog",Kind="Database"]}[Data],
+				    retailflow_gold_Schema = AwsDataCatalog_Database{[Name="retailflow_gold",Kind="Schema"]}[Data],
+				    mart_customer_rfm_Table = retailflow_gold_Schema{[Name="mart_customer_rfm",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(mart_customer_rfm_Table,{{"customer_id", type text}, {"gross_sales_gbp", Currency.Type}, {"cancellation_credit_gbp", Currency.Type}, {"monetary_gbp", Currency.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,34 @@
+
+@'
+from importlib.metadata import version
+from pathlib import Path
+
+packages = [
+    "boto3",
+    "botocore",
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "joblib",
+    "pyarrow",
+    "pyspark",
+    "py4j",
+    "openpyxl",
+    "PyYAML",
+    "pytest",
+]
+
+requirements = [
+    f"{package}=={version(package)}"
+    for package in packages
+]
+
+Path("requirements-ci.txt").write_text(
+    "\n".join(requirements) + "\n",
+    encoding="utf-8"
+)
+
+print("\n".join(requirements))
+print("\n[PASS] CI requirements created")
+'@ | python -

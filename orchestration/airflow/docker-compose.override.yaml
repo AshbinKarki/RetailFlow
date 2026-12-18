@@ -1,0 +1,105 @@
+# RetailFlow project integration
+
+services:
+
+  airflow-worker:
+
+    environment:
+
+      # AWS authentication
+      AWS_SHARED_CREDENTIALS_FILE: /opt/retailflow/aws-runtime/credentials
+      AWS_CONFIG_FILE: /opt/retailflow/aws-runtime/config
+      AWS_DEFAULT_REGION: us-east-2
+      AWS_EC2_METADATA_DISABLED: "true"
+
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    volumes:
+
+      # Data engineering scripts
+      - type: bind
+        source: ../../scripts
+        target: /opt/retailflow/scripts
+        read_only: true
+        bind:
+          create_host_path: false
+
+      # Machine learning scripts
+      - type: bind
+        source: ../../ml
+        target: /opt/retailflow/ml
+        read_only: true
+        bind:
+          create_host_path: false
+
+      # Temporary AWS credentials
+      - type: bind
+        source: "${LOCALAPPDATA}/RetailFlow/aws-runtime"
+        target: /opt/retailflow/aws-runtime
+        read_only: true
+        bind:
+          create_host_path: false
+
+      # Original source dataset
+      - type: bind
+        source: "../../data/raw/Online Retail.xlsx"
+        target: "/opt/retailflow/input/Online Retail.xlsx"
+        read_only: true
+        bind:
+          create_host_path: false
+
+      # Isolated execution workspace
+      - type: bind
+        source: ./runtime
+        target: /opt/retailflow/workspace
+        read_only: false
+        bind:
+          create_host_path: false
+
+      # dbt project configuration
+      - type: bind
+        source: ../../dbt/dbt_project.yml
+        target: /opt/retailflow/dbt/dbt_project.yml
+        read_only: true
+        bind:
+          create_host_path: false
+
+      # dbt SQL models and YAML definitions
+      - type: bind
+        source: ../../dbt/models
+        target: /opt/retailflow/dbt/models
+        read_only: true
+        bind:
+          create_host_path: false
+
+      # dbt custom SQL tests
+      - type: bind
+        source: ../../dbt/tests
+        target: /opt/retailflow/dbt/tests
+        read_only: true
+        bind:
+          create_host_path: false
+
+      # dbt Athena connection profile
+      - type: bind
+        source: "${USERPROFILE}/.dbt/profiles.yml"
+        target: /opt/retailflow/dbt-profile/profiles.yml
+        read_only: true
+        bind:
+          create_host_path: false
+
+      # Frozen ML inference model bundle
+      - type: bind
+        source: ../../models/inference_bundle
+        target: /opt/retailflow/models/inference_bundle
+        read_only: true
+        bind:
+          create_host_path: false
+
+      # Historical inference demonstration dataset
+      - type: bind
+        source: ../../data/ml/inference_demo.parquet
+        target: /opt/retailflow/input/inference_demo.parquet
+        read_only: true
+        bind:
+          create_host_path: false

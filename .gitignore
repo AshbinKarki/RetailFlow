@@ -1,0 +1,114 @@
+
+# ==================================================
+# Python virtual environments
+# ==================================================
+.venv/
+.venv-dbt/
+.venv-mlflow/
+
+# Python cache and testing
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE settings
+.vscode/
+.idea/
+
+# ==================================================
+# Local data and generated outputs
+# ==================================================
+data/raw/*
+!data/raw/.gitkeep
+data/staged/
+data/ml/
+
+reports/*
+!reports/.gitkeep
+
+artifacts/
+logs/
+
+# ==================================================
+# Machine learning model binaries
+# ==================================================
+*.joblib
+*.pkl
+
+# ==================================================
+# MLflow experiment tracking
+# ==================================================
+mlruns/
+mlflow.db
+mlflow.db-*
+mlflow_artifacts/
+
+# ==================================================
+# AWS and other secrets
+# ==================================================
+.env
+.env.*
+!.env.example
+
+.aws/
+credentials
+*.pem
+*.key
+
+# ==================================================
+# dbt outputs and credentials
+# ==================================================
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+profiles.yml
+
+# ==================================================
+# Terraform state, secrets and binary plans
+# ==================================================
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+*.tfplan
+crash.log
+crash.*.log
+
+# ==================================================
+# Power BI local caches and user-specific settings
+# ==================================================
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+**/.pbi/editorSettings.json
+**/.pbi/userSettings.json
+
+# ==================================================
+# Operating system generated files
+# ==================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Apache Airflow generated configuration
+# Apache Airflow generated files
+orchestration/airflow/logs/
+orchestration/airflow/config/airflow.cfg
+orchestration/airflow/airflow.db
+orchestration/airflow/config/*passwords*.json
+
+# Airflow pipeline runtime outputs
+orchestration/airflow/runtime/
+
+# Power BI binary exports and local editor state
+*.pbix
+**/.pbi/daxQueries.json
+
+# Raw dbt execution artifacts
+docs/results/gold_test_initial_build.json
+docs/results/gold_test_rebuild_results.json

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1490" viewBox="0 0 900 1490" role="img" aria-labelledby="diagram-title">
+<title id="diagram-title">RetailFlow System Architecture</title>
+<rect x="0" y="0" width="900" height="1490" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<rect x="20" y="20" width="860" height="86" rx="14" fill="#172554" stroke="#172554" stroke-width="1.5"/>
+<text x="450" y="57" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">RetailFlow</text>
+<text x="450" y="83" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#BFDBFE">End-to-End Retail Intelligence &amp; ML Platform</text>
+<rect x="20" y="122" width="860" height="100" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+<text x="450" y="150" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#171717">Data source</text>
+<text x="450" y="177" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#666666">UCI Online Retail Dataset</text>
+<text x="450" y="204" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#171717">541,909 transactions</text>
+<path d="M450 226 V243 M445 237 L450 243 L455 237" fill="none" stroke="#737373" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="250" width="860" height="478" rx="14" fill="#FFFFFF" stroke="#C48A38" stroke-width="1.5"/>
+<text x="450" y="282" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" fill="#171717">AWS Data Platform</text>
+<text x="450" y="305" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#666666">Infrastructure managed by Terraform | IAM security</text>
+<rect x="150" y="322" width="600" height="66" rx="12" fill="#92400E" stroke="#92400E" stroke-width="1.5"/>
+<text x="450" y="348" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#FFFFFF">Bronze Layer - Amazon S3</text>
+<text x="450" y="371" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#F5E4D3">305 CSV batches | Python ingestion | SHA-256</text>
+<path d="M450 389 V401 M445 395 L450 401 L455 395" fill="none" stroke="#737373" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="150" y="404" width="600" height="66" rx="12" fill="#FAFAFA" stroke="#D4D4D4" stroke-width="1.5"/>
+<text x="450" y="430" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#171717">PySpark Transformation</text>
+<text x="450" y="453" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#666666">Schema enforcement | Classification | Validation</text>
+<path d="M450 471 V483 M445 477 L450 483 L455 477" fill="none" stroke="#737373" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="150" y="486" width="600" height="66" rx="12" fill="#475569" stroke="#475569" stroke-width="1.5"/>
+<text x="450" y="512" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#FFFFFF">Silver Layer - Amazon S3</text>
+<text x="450" y="535" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#E2E8F0">305 Parquet batches | 72.6% storage reduction</text>
+<path d="M450 553 V565 M445 559 L450 565 L455 559" fill="none" stroke="#737373" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="150" y="568" width="600" height="66" rx="12" fill="#FAFAFA" stroke="#D4D4D4" stroke-width="1.5"/>
+<text x="450" y="594" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#171717">AWS Glue + Athena + dbt</text>
+<text x="450" y="617" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#666666">Dimensional modeling | 40 quality tests</text>
+<path d="M450 635 V647 M445 641 L450 647 L455 641" fill="none" stroke="#737373" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="150" y="650" width="600" height="66" rx="12" fill="#A16207" stroke="#A16207" stroke-width="1.5"/>
+<text x="450" y="676" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#FFFFFF">Gold Layer</text>
+<text x="450" y="699" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#FEF3C7">8 physical tables | Business marts | ML features</text>
+<path d="M450 729 V746 H230 V762 M450 746 H670 V762 M225 756 L230 762 L235 756 M665 756 L670 762 L675 756" fill="none" stroke="#737373" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="20" y="768" width="420" height="360" rx="14" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.5"/>
+<g transform="translate(215.0,782.0) scale(1.25)" fill="none" stroke="#C99548" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17v4M8 12v9M13 15v6M18 7v14"/>
+            <path d="M2 13l6-6 5 3 8-8"/>
+        </g>
+<text x="230" y="842" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#171717">Business Intelligence</text>
+<line x1="35" y1="872" x2="425" y2="872" stroke="#D4D4D4" stroke-width="1.4"/>
+<text x="230" y="917" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#171717">Power BI + DAX</text>
+<text x="230" y="947" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#666666">Executive Overview</text>
+<text x="230" y="975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#666666">Customer Intelligence</text>
+<text x="230" y="1003" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#666666">Product Performance</text>
+<rect x="460" y="768" width="420" height="360" rx="14" fill="#FFFFFF" stroke="#805AD5" stroke-width="1.5"/>
+<g transform="translate(655.0,782.0) scale(1.25)" fill="none" stroke="#A78BFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5a3 3 0 0 0-6-1
+                     4 4 0 0 0-3 6
+                     4 4 0 0 0 2 7
+                     4 4 0 0 0 7 2z"/>
+            <path d="M12 5a3 3 0 0 1 6-1
+                     4 4 0 0 1 3 6
+                     4 4 0 0 1-2 7
+                     4 4 0 0 1-7 2"/>
+            <path d="M6 8c3 0 3 3 3 4"/>
+            <path d="M18 8c-3 0-3 3-3 4"/>
+            <path d="M7 16l2-2M17 16l-2-2"/>
+        </g>
+<text x="670" y="842" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#171717">Machine Learning</text>
+<line x1="475" y1="872" x2="865" y2="872" stroke="#D4D4D4" stroke-width="1.4"/>
+<text x="670" y="917" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#171717">scikit-learn | Optuna</text>
+<text x="670" y="947" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#666666">Temporal validation</text>
+<text x="670" y="975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#666666">Random Forest</text>
+<text x="670" y="1003" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#666666">SHAP | MLflow</text>
+<path d="M670 1013 V1027 M665 1021 L670 1027 L675 1021" fill="none" stroke="#737373" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="670" y="1051" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#171717">Batch Inference</text>
+<text x="670" y="1081" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#666666">2,151 customers scored</text>
+<text x="670" y="1108" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#666666">431 prioritized</text>
+<rect x="20" y="1144" width="860" height="150" rx="14" fill="#FFFFFF" stroke="#408CA3" stroke-width="1.5"/>
+<g transform="translate(436.0,1157.0) scale(1.1666666666666667)" fill="none" stroke="#408CA3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="8"
+                  height="8" rx="2"/>
+            <rect x="14" y="14" width="8"
+                  height="8" rx="2"/>
+            <path d="M6 10v4a4 4 0 0 0 4 4h4"/>
+        </g>
+<text x="450" y="1209" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#171717">Apache Airflow + Docker</text>
+<text x="450" y="1239" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#666666">DE Pipeline → Quality Gate → ML Pipeline</text>
+<text x="450" y="1271" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#171717">20 orchestrated tasks</text>
+<rect x="20" y="1310" width="860" height="158" rx="14" fill="#FFFFFF" stroke="#52965B" stroke-width="1.5"/>
+<g transform="translate(436.0,1324.0) scale(1.1666666666666667)" fill="none" stroke="#171717" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 19c-4 1-4-2-6-2"/>
+            <path d="M9 22v-3c0-1 .3-2 1-3
+                     -4-.5-6-2-6-6
+                     0-1.5.5-3 1.5-4
+                     -.5-1.5-.5-3 0-4
+                     2 0 3 1 4 1.5
+                     1.5-.5 3.5-.5 5 0
+                     1-.5 2-1.5 4-1.5
+                     .5 1 .5 2.5 0 4
+                     1 1 1.5 2.5 1.5 4
+                     0 4-2 5.5-6 6
+                     .7 1 1 2 1 3v3"/>
+        </g>
+<text x="450" y="1376" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#171717">GitHub Actions + pytest</text>
+<text x="450" y="1407" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#666666">Continuous Integration | Python | Java 21</text>
+<text x="450" y="1440" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#356B38">83 local automated tests passed</text>
+</svg>

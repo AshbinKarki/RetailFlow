@@ -1,0 +1,106 @@
+table dim_products
+	lineageTag: 7cda5402-9604-43ec-8a68-472bd58a334b
+
+	column stock_code
+		dataType: string
+		lineageTag: 51d00cd8-f2d2-4580-a103-946beb3832a1
+		summarizeBy: none
+		sourceColumn: stock_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_description
+		dataType: string
+		lineageTag: 94bd5025-f015-4dea-8e7d-254771befaf3
+		summarizeBy: none
+		sourceColumn: product_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_description
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bf214788-abf8-4763-b630-56a847402116
+		summarizeBy: none
+		sourceColumn: has_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_observed_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2bf613fd-c389-4a72-81f6-4468f55c017d
+		summarizeBy: none
+		sourceColumn: first_observed_date
+
+		variation Variation
+			isDefault
+			relationship: e613b1af-2e19-4bb4-b26c-3328718c0ebc
+			defaultHierarchy: LocalDateTable_afd75156-cd27-4f42-924f-61abd42e9e9d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_observed_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 39733b87-022b-4169-8591-87bc083eaef0
+		summarizeBy: none
+		sourceColumn: last_observed_date
+
+		variation Variation
+			isDefault
+			relationship: c034fe19-f18d-48c2-961a-a765f46c1b8f
+			defaultHierarchy: LocalDateTable_d4bfe5d9-f21b-4e28-afb5-017a1df2648f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_key
+		dataType: string
+		lineageTag: a39b34f7-ca9d-49d6-b9bb-ad1a7d5ce828
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_display_label
+		dataType: string
+		lineageTag: a7fb0bde-5cd0-415e-8ab4-7838da9abd00
+		summarizeBy: none
+		sourceColumn: product_display_label
+
+	partition dim_products = m
+		mode: import
+		source =
+				let
+				    Source = AmazonAthena.Databases("RetailFlowAthena", null, []),
+				    AwsDataCatalog_Database = Source{[Name="AwsDataCatalog",Kind="Database"]}[Data],
+				    retailflow_gold_Schema = AwsDataCatalog_Database{[Name="retailflow_gold",Kind="Schema"]}[Data],
+				    dim_products_Table = retailflow_gold_Schema{[Name="dim_products",Kind="Table"]}[Data],
+				    #"Added Custom" = Table.AddColumn(dim_products_Table, "product_key", each Binary.ToText(
+				    Text.ToBinary([stock_code], TextEncoding.Utf8),
+				    BinaryEncoding.Hex
+				)),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{"product_key", type text}})
+				in
+				    let
+				        Products = Table.Buffer(#"Changed Type"),
+				        // Group before VertiPaq encoding; exact hexadecimal keys retain original case.
+				        Variants = Table.Buffer(Table.Group(Products, {"stock_code"}, {{"Keys", each List.Sort([product_key], Comparer.Ordinal), type list}}, GroupKind.Global, Comparer.OrdinalIgnoreCase)),
+				        Labeled = Table.AddColumn(Products, "product_display_label", each
+				            let
+				                Code = [stock_code], Key = [product_key],
+				                Keys = Table.SelectRows(Variants, (v) => Comparer.OrdinalIgnoreCase(v[stock_code], Code) = 0){0}[Keys],
+				                Variant = if List.Count(Keys) > 1 then " [case variant " & Text.From(List.PositionOf(Keys, Key, Occurrence.First, Comparer.Ordinal) + 1, "en-US") & "]" else "",
+				                Description = if [product_description] = null or Text.Trim([product_description]) = "" then "No description" else Text.Trim([product_description])
+				            in Code & Variant & " — " & Description, type text),
+				        Checked = if Table.RowCount(Labeled) <> Table.RowCount(Products) or List.Count(List.Distinct(Labeled[product_display_label], Comparer.OrdinalIgnoreCase)) <> Table.RowCount(Products) then error "Product display labels must preserve every row and be unique ignoring case." else Labeled
+				    in Checked
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

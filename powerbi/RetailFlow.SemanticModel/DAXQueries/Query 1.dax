@@ -1,0 +1,11 @@
+EVALUATE
+ROW(
+    "Transaction Rows", COUNTROWS(fct_transactions),
+    "Customers", COUNTROWS(dim_customers),
+    "Products", COUNTROWS(dim_products),
+    "Calendar Days", COUNTROWS(dim_date),
+    "RFM Customers", COUNTROWS(mart_customer_rfm),
+    "Gross Sales", SUM(fct_transactions[gross_sales_gbp]),
+    "Cancellation Credits", SUM(fct_transactions[cancellation_credit_gbp]),
+    "Net Sales", SUM(fct_transactions[net_sales_gbp])
+)

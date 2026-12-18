@@ -1,0 +1,15 @@
+{
+  "status": "SUCCESS",
+  "run_id": "manual__2026-12-18T00:52:45.859103+00:00",
+  "mode": "verify",
+  "workspace": "/opt/retailflow/workspace/runs/run-tok_7aqo",
+  "silver_workspace": "/opt/retailflow/workspace/runs/run-tok_7aqo/silver-0phm1zsa",
+  "rows": 541909,
+  "bronze_batches": 305,
+  "silver_batches": 305,
+  "bronze_uploaded": 0,
+  "silver_uploaded": 0,
+  "gold_tests_passed": 40,
+  "gold_rebuilt": false,
+  "finished_at": "2026-12-18T00:58:32.814682+00:00"
+}
