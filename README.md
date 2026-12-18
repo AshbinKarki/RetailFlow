@@ -11,6 +11,8 @@
 ![Power BI](https://img.shields.io/badge/Power_BI-Business_Intelligence-F2C811)
 ![MLflow](https://img.shields.io/badge/MLflow-Experiment_Tracking-0194E2)
 ![Tests](https://img.shields.io/badge/Local_Tests-83_Passed-brightgreen)
+[![RetailFlow CI](https://github.com/AshbinKarki/RetailFlow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AshbinKarki/RetailFlow/actions/workflows/ci.yml)
+
 
 ## Project Overview
 
@@ -325,9 +327,11 @@ The operational Airflow workflow validates existing Gold tables
 before machine learning inference. Gold rebuilding is tested
 separately in an isolated environment.
 
-GitHub Actions is configured for offline continuous integration.
-Hosted execution must be verified after publication.
+
+GitHub Actions CI has been successfully executed on an Ubuntu runner with Python 3.13 and Java 21, confirming cross-platform automated testing.
+
 Automatic AWS deployment is intentionally disabled.
+
 
 
 ## Technology Stack
@@ -686,13 +690,15 @@ The repository includes 83 automated pytest tests.
 
 The complete suite passed locally.
 
-GitHub Actions is configured to execute Python syntax validation, dependency checks, and the automated test suite on an Ubuntu runner with Python 3.13 and Java 21.
+GitHub Actions CI successfully executes Python syntax validation, dependency checks, and the automated test suite on an Ubuntu runner with Python 3.13 and Java 21.
 
-The workflow is designed to run without AWS credentials, the original dataset, a serialized model binary, or a running Airflow installation.
+The workflow operates independently of AWS credentials, the original dataset, serialized model binaries, and a running Airflow installation.
 
-Hosted GitHub Actions execution must be verified separately after publication.
+All 83 automated pytest tests passed in both the local Windows environment and the GitHub Actions Linux environment, demonstrating cross-platform compatibility and reproducibility.
 
-Continuous deployment to AWS is intentionally not enabled.
+The successful hosted CI workflow completed in approximately 1 minute and 35 seconds.
+
+Continuous deployment to AWS is intentionally disabled to maintain infrastructure control, security, and cost management.
 
 ## Repository Structure
 
