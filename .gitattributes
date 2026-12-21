@@ -1,0 +1,2 @@
+# Preserve exact bytes of verified deployment assets
+/streamlit_app/demo_assets/** -text
