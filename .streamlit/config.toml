@@ -1,0 +1,35 @@
+[theme]
+
+base = "light"
+
+primaryColor = "#615DCD"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F5F8"
+textColor = "#22253A"
+
+font = "sans-serif"
+
+baseRadius = "0.5rem"
+buttonRadius = "0.5rem"
+
+borderColor = "#E3E5EB"
+dataframeBorderColor = "#E3E5EB"
+dataframeHeaderBackgroundColor = "#F5F5F8"
+
+showWidgetBorder = true
+
+greenColor = "#529B60"
+redColor = "#BD4038"
+orangeColor = "#C5672F"
+violetColor = "#615DCD"
+
+chartCategoricalColors = [
+    "#615DCD",
+    "#529889",
+    "#C5672F",
+    "#4787CE",
+    "#529B60",
+    "#BD4038",
+    "#A57B21",
+    "#94A3B8"
+]

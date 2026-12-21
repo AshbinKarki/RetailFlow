@@ -1,0 +1,45 @@
+{
+    "model_name": "optimized_random_forest",
+    "family": "random_forest",
+    "params": {
+        "feature_set": "reduced",
+        "n_estimators": 300,
+        "max_depth": 5,
+        "min_samples_split": 14,
+        "min_samples_leaf": 29,
+        "max_features": 1.0,
+        "class_weight": "balanced"
+    },
+    "features": [
+        "recency_days",
+        "purchase_count_90d",
+        "purchase_count_30d",
+        "sales_lines_90d",
+        "cancellation_lines_90d",
+        "gross_sales_90d",
+        "average_order_value_90d"
+    ],
+    "feature_count": 7,
+    "probability_type": "calibrated",
+    "calibration": {
+        "slope": 0.9392959874021699,
+        "intercept": -0.734687116426286,
+        "oof_samples": 7876
+    },
+    "threshold": 0.23836148948864996,
+    "threshold_objective": "validation_f1",
+    "selection_metric": "average_precision",
+    "targeting_fraction": 0.2,
+    "training_samples": 13225,
+    "training_positive_rate": 0.32446124763705103,
+    "training_period": "2011-03 to 2011-09",
+    "validation_period": "2011-10",
+    "test_period": "2011-11",
+    "validation_average_precision": 0.5825942891948047,
+    "validation_roc_auc": 0.6724013016458091,
+    "validation_f1": 0.5379098360655737,
+    "dataset_sha256": "a6e1d3da33fe94ad7df00534a69fac7528e87fafdc87d29a7defac437f2a7520",
+    "model_sha256": "3b54d97f128cf30ce4ce741a766da16da644b0507306e0a848d2b032c9611ae4",
+    "frozen_at_utc": "2026-12-16T03:46:07.024111+00:00",
+    "status": "FROZEN"
+}

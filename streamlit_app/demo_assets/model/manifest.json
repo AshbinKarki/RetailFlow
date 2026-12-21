@@ -1,0 +1,27 @@
+{
+    "model_name": "optimized_random_forest",
+    "model_version": "1.0.0",
+    "model_sha256": "3b54d97f128cf30ce4ce741a766da16da644b0507306e0a848d2b032c9611ae4",
+    "config_sha256": "e9e65b20ce7aeb9567fa7b79c6b17b23dfced76f51c5f28a36b02aa55d454033",
+    "dataset_sha256": "a6e1d3da33fe94ad7df00534a69fac7528e87fafdc87d29a7defac437f2a7520",
+    "features": [
+        "recency_days",
+        "purchase_count_90d",
+        "purchase_count_30d",
+        "sales_lines_90d",
+        "cancellation_lines_90d",
+        "gross_sales_90d",
+        "average_order_value_90d"
+    ],
+    "python_version": "3.13.5",
+    "package_versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.10.0",
+        "joblib": "1.6.0",
+        "pyarrow": "26.0.1"
+    },
+    "created_at_utc": "2026-12-16T04:58:26.232878+00:00",
+    "model_retrained": false
+}

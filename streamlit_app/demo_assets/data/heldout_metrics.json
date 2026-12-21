@@ -1,0 +1,18 @@
+{
+    "model_name": "optimized_random_forest",
+    "model_version": "1.0.0",
+    "dataset_split": "test",
+    "snapshot_date": "2011-11-01",
+    "test_customers": 2461,
+    "actual_purchasers": 1056,
+    "roc_auc": 0.7015532325029656,
+    "average_precision": 0.6741677900634292,
+    "accuracy": 0.6115400243803332,
+    "precision": 0.5340136054421769,
+    "recall": 0.7433712121212122,
+    "f1": 0.6215360253365004,
+    "brier_score": 0.22157382092357142,
+    "log_loss": 0.6352653055986641,
+    "classification_threshold": 0.23836148948864996,
+    "model_retrained": false
+}

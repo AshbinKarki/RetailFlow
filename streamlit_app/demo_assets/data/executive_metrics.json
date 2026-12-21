@@ -1,0 +1,17 @@
+{
+    "transaction_lines": 541909,
+    "sales_lines": 530103,
+    "cancellation_lines": 9288,
+    "gross_sales_gbp": 10655622.484,
+    "cancellation_credit_gbp": -896812.49,
+    "net_sales_gbp": 9758809.994,
+    "sales_invoices": 19959,
+    "purchasing_customers": 4338,
+    "products_sold": 3921,
+    "average_order_value_gbp": 533.88,
+    "cancellation_rate_pct": 8.42,
+    "start_date": "2010-12-01",
+    "end_date": "2011-12-09",
+    "country_count": 38,
+    "historical_data": true
+}

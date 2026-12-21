@@ -1,0 +1,20 @@
+{
+    "source_records": 541909,
+    "local_parquet_files": 305,
+    "unique_source_rows": 541909,
+    "missing_customer_ids": 135080,
+    "missing_descriptions": 1454,
+    "transaction_categories": {
+        "candidate_sales": 530103,
+        "cancellation_credit": 9288,
+        "zero_price": 2515,
+        "negative_price": 2,
+        "review_other": 1
+    },
+    "financial_reconciliation": "PASS",
+    "customer_reconciliation": "PASS",
+    "product_reconciliation": "PASS",
+    "heatmap_reconciliation": "PASS",
+    "customer_identifiers_exported": false,
+    "aws_accessed": false
+}

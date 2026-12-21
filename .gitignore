@@ -112,3 +112,15 @@ orchestration/airflow/runtime/
 # Raw dbt execution artifacts
 docs/results/gold_test_initial_build.json
 docs/results/gold_test_rebuild_results.json
+
+
+
+# ==================================================
+# Streamlit deployment security
+# ==================================================
+
+# Streamlit credentials
+**/.streamlit/secrets.toml
+
+# Allow only the frozen Streamlit deployment model
+!streamlit_app/demo_assets/model/model.joblib

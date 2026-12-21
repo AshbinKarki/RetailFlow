@@ -809,6 +809,28 @@ No live AWS credentials or trained model binaries are intentionally distributed 
 - [Machine learning execution results](docs/results/ml_pipeline_summary.json)
 - [Gold rebuild validation](docs/results/gold_rebuild_summary.json)
 
+## Data Privacy and Dataset Attribution
+
+RetailFlow uses the publicly available UCI Online Retail dataset for educational and portfolio demonstration purposes.
+
+**Dataset:** Chen, D. (2015). Online Retail. UCI Machine Learning Repository.
+
+**Source:** https://doi.org/10.24432/C5BW33
+
+**Dataset License:** [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+
+The original dataset has been cleaned, transformed, aggregated, and used to train a customer purchase propensity model.
+
+### Deployment Security and Privacy
+
+- The public Streamlit application uses precomputed analytical aggregates and a frozen machine learning model.
+- Raw transactions and direct customer identifiers are excluded from the deployment package.
+- Interactive predictions are intended for hypothetical customer scenarios.
+- AWS credentials, Terraform state, and Streamlit secrets are excluded from version control.
+- The frozen model and analytical assets are verified using SHA-256 integrity checks.
+- The application operates without requiring live AWS connectivity.
+
+
 ## Limitations and Future Improvements
 
 RetailFlow is a production-oriented portfolio project built using a historical retail dataset, rather than a live commercial deployment.
