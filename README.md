@@ -1,5 +1,7 @@
 
 # RetailFlow — End-to-End Retail Intelligence & ML Platform
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://retailflow-ashbin.streamlit.app)
+[![GitHub](https://img.shields.io/badge/Source_Code-GitHub-181717?logo=github)](https://github.com/AshbinKarki/RetailFlow)
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-Cloud-FF9900)
@@ -13,6 +15,15 @@
 ![Tests](https://img.shields.io/badge/Local_Tests-83_Passed-brightgreen)
 [![RetailFlow CI](https://github.com/AshbinKarki/RetailFlow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AshbinKarki/RetailFlow/actions/workflows/ci.yml)
 
+## Live Interactive Demo
+
+**[Launch RetailFlow](https://retailflow-ashbin.streamlit.app)**
+
+Explore seven interactive dashboards covering executive KPIs, sales analytics, customer segmentation, product performance, machine learning predictions, campaign targeting, and MLOps.
+
+The application includes real-time model inference, calibrated customer purchase probabilities, and SHAP-based feature explanations using hypothetical customer scenarios.
+
+No installation or AWS credentials are required to explore the demonstration. The application may take a moment to start after inactivity.
 
 ## Project Overview
 
