@@ -3,6 +3,7 @@
 
 import pandas as pd
 import plotly.graph_objects as go
+from utils.ui_style import monthly_metric, POSITIVE
 import streamlit as st
 
 
@@ -140,45 +141,45 @@ def render_sales(
 
     a, b, c, d = st.columns(4)
 
-    a.metric(
+    monthly_metric(
+        a,
         "Gross sales",
         currency(kpi["gross_sales_gbp"], True),
-        delta="Monthly trend",
-        delta_arrow="off",
-        delta_color="primary", height="stretch", border=True,
-        chart_data=trend[
-            "gross_sales_gbp"
-        ].tolist(),
-        chart_type="area",
+        trend,
+        "gross_sales_gbp",
+        key="sales_kpi_gross",
+        color=PRIMARY,
+        kind="area",
+        money=True,
     )
 
-    b.metric(
+    monthly_metric(
+        b,
         "Net revenue",
         currency(kpi["net_sales_gbp"], True),
-        delta="Monthly trend",
-        delta_arrow="off",
-        delta_color="green", height="stretch", border=True,
-        chart_data=trend[
-            "net_sales_gbp"
-        ].tolist(),
-        chart_type="area",
+        trend,
+        "net_sales_gbp",
+        key="sales_kpi_net",
+        color=POSITIVE,
+        kind="area",
+        money=True,
     )
 
-    c.metric(
+    monthly_metric(
+        c,
         "Cancellation credits",
         currency(
             abs(kpi["cancellation_credit_gbp"]),
             True,
         ),
-        delta="Monthly trend",
-        delta_arrow="off",
-        delta_color="orange", height="stretch", border=True,
-        chart_data=trend[
-            "cancellation_credit_gbp"
-        ].abs().tolist(),
-        chart_type="bar",
+        trend,
+        "cancellation_credit_gbp",
+        key="sales_kpi_credits",
+        color=ORANGE,
+        kind="bar",
+        money=True,
+        absolute=True,
     )
-
     cancellation_rate = float(
         kpi["cancellation_rate_pct"]
     )

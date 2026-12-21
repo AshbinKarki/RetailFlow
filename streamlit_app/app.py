@@ -1,7 +1,7 @@
 
 """RetailFlow — Intelligent Retail Decision Support Platform."""
 
-from utils.ui_style import apply_global_style
+from utils.ui_style import apply_global_style, monthly_metric
 from pathlib import Path
 import json
 import os
@@ -417,76 +417,67 @@ def overview_page():
 
     c1, c2, c3, c4 = st.columns(4)
 
-    c1.metric(
+    monthly_metric(
+        c1,
         "Net revenue",
-        currency(
-            kpi["net_sales_gbp"],
-            compact=True,
-        ),
-        delta="Monthly trend",
-        delta_arrow="off",
-        delta_color="green", border=True,
-        chart_data=trend[
-            "net_sales_gbp"
-        ].tolist(),
-        chart_type="area",
-        help=(
-            "Gross sales plus signed "
-            "cancellation credits."
+        currency(kpi["net_sales_gbp"], compact=True),
+        trend,
+        "net_sales_gbp",
+        key="overview_kpi_revenue",
+        color=POSITIVE,
+        kind="area",
+        money=True,
+        help_text=(
+            "Gross sales plus signed cancellation credits."
         ),
     )
 
-    c2.metric(
+    monthly_metric(
+        c2,
         "Sales invoices",
         f"{int(kpi['sales_invoices']):,}",
-        delta="Monthly trend",
-        delta_arrow="off",
-        delta_color="primary", border=True,
-        chart_data=trend[
-            "sales_invoices"
-        ].tolist(),
-        chart_type="area",
-        help=(
-            "Distinct qualifying purchase "
-            "invoices in the selected period."
+        trend,
+        "sales_invoices",
+        key="overview_kpi_invoices",
+        color=PRIMARY,
+        kind="area",
+        help_text=(
+            "Distinct qualifying purchase invoices "
+            "in the selected period."
         ),
     )
 
-    c3.metric(
+    monthly_metric(
+        c3,
         "Customers",
         f"{int(kpi['purchasing_customers']):,}",
-        delta="Monthly trend",
-        delta_arrow="off",
-        delta_color="primary", border=True,
-        chart_data=trend[
-            "purchasing_customers"
-        ].tolist(),
-        chart_type="area",
-        help=(
-            "Distinct identified purchasing "
-            "customers. Monthly customer counts "
-            "are not summed to calculate this KPI."
+        trend,
+        "purchasing_customers",
+        key="overview_kpi_customers",
+        color=PRIMARY,
+        kind="area",
+        help_text=(
+            "Distinct identified purchasing customers. "
+            "Monthly customer counts are not summed "
+            "to calculate this KPI."
         ),
     )
 
-    c4.metric(
+    monthly_metric(
+        c4,
         "Average order value",
-        currency(
-            kpi["average_order_value_gbp"]
-        ),
-        delta="Monthly trend",
-        delta_arrow="off",
-        delta_color="green", border=True,
-        chart_data=trend[
-            "average_order_value_gbp"
-        ].dropna().tolist(),
-        chart_type="line",
-        help=(
+        currency(kpi["average_order_value_gbp"]),
+        trend,
+        "average_order_value_gbp",
+        key="overview_kpi_aov",
+        color=POSITIVE,
+        kind="line",
+        money=True,
+        help_text=(
             "Gross sales divided by the "
             "distinct sales invoice count."
         ),
     )
-
     # ----------------------------------------
     # Monthly revenue and waterfall charts
     # ----------------------------------------
